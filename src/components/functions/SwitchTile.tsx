@@ -89,6 +89,9 @@ export const SwitchTile: React.FC<SwitchTileProps> = ({ function_ }) => {
     if (!brightnessDataPoint) return;
     const newVal = parseInt(e.target.value, 10);
     setValue(brightnessDataPoint.uid, newVal);
+    if (newVal > 0 && !isOn) {
+      setOptimisticIsOn(true);
+    }
   };
 
   const handleSliderClick = (e: React.MouseEvent) => {
@@ -143,12 +146,12 @@ export const SwitchTile: React.FC<SwitchTileProps> = ({ function_ }) => {
           <span className={`text-xs sm:text-sm font-bold leading-tight line-clamp-1 ${isOn ? 'text-bg' : 'text-text'}`}>
             {function_.displayName}
           </span>
-          {brightnessDataPoint && isOn && (
-            <span className="text-[10px] font-mono font-bold opacity-80">{Math.round(brightness)}%</span>
+          {brightnessDataPoint && (
+            <span className={`text-[10px] font-mono font-bold opacity-80 ${isOn ? 'text-bg' : 'text-text-muted'}`}>{Math.round(brightness)}%</span>
           )}
         </div>
 
-        {brightnessDataPoint && isOn ? (
+        {brightnessDataPoint ? (
           <div className="w-full h-6 flex items-center" onClick={handleSliderClick}>
             <input
               type="range"
@@ -156,7 +159,7 @@ export const SwitchTile: React.FC<SwitchTileProps> = ({ function_ }) => {
               max="100"
               value={brightness}
               onChange={handleBrightnessChange}
-              className="w-full h-1.5 bg-black/20 rounded-full appearance-none cursor-pointer accent-white touch-pan-x"
+              className={`w-full h-1.5 rounded-full appearance-none cursor-pointer accent-white touch-pan-x ${isOn ? 'bg-black/20' : 'bg-surface-active'}`}
             />
           </div>
         ) : (

@@ -123,6 +123,7 @@ export const LocationAccordion: React.FC<LocationAccordionProps> = ({ locations 
 
                 {isOpen && (
                     <div className="animate-in slide-in-from-top-2 fade-in duration-300">
+                        {location.locations?.map(child => renderLocation(child, level + 1))}
                         {functions.length > 0 && (
                             <div className="p-3 sm:p-4 bg-bg/40">
                                 <FunctionGrid
@@ -131,7 +132,6 @@ export const LocationAccordion: React.FC<LocationAccordionProps> = ({ locations 
                                 />
                             </div>
                         )}
-                        {location.locations?.map(child => renderLocation(child, level + 1))}
                     </div>
                 )}
             </div>
